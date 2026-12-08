@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111111" />
+    <link rel="icon" href="data:," />
+    <meta name="description" content="INVISIBLE FORM 光影字体交互实验，围绕汉字「风」的三件实时作品。" />
+    <title>INVISIBLE FORM — 光影字体交互实验</title>
+  </head>
+  <body>
+    <main class="gallery">
+      <header class="masthead">
+        <div class="identity">
+          <h1>INVISIBLE FORM</h1>
+          <p>光影字体交互实验 <span>/ VOL.01</span></p>
+        </div>
+        <nav class="experiments" aria-label="切换实验">
+          <button type="button" data-experiment="a" aria-pressed="true"><span>A</span> / SHADOW</button>
+          <button type="button" data-experiment="b" aria-pressed="false"><span>B</span> / FORCE</button>
+          <button type="button" data-experiment="c" aria-pressed="false"><span>C</span> / BEYOND</button>
+        </nav>
+      </header>
+
+      <section class="stage" id="stage" aria-labelledby="experiment-title">
+        <div class="viewport" id="viewport"></div>
+        <div class="stage-caption" aria-live="polite">
+          <p id="experiment-english">SHADOW FORM</p>
+          <h2 id="experiment-title">以影成字</h2>
+        </div>
+        <p class="stage-status" id="stage-status" aria-hidden="true"></p>
+        <p class="notice" id="notice" role="status" hidden></p>
+        <aside id="debug" class="debug" aria-label="调试参数" hidden>
+          <div class="debug-heading">调试参数 <kbd>D</kbd></div>
+          <div id="debug-fields"></div>
+        </aside>
+      </section>
+
+      <footer class="controls">
+        <div id="hints" class="hints" aria-live="polite"></div>
+        <button type="button" id="reset" class="reset" aria-label="重置当前实验">
+          <span class="reset-icon" aria-hidden="true">↺</span> 重置 <kbd>R</kbd>
+        </button>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

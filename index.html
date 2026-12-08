@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111111" />
+    <meta name="description" content="不可见之物。用汉字、光影与交互观察风、声、力与时间的实验场。" />
+    <link rel="icon" href="data:," />
+    <title>不可见之物 · Invisible Phenomena</title>
+  </head>
+  <body>
+    <main class="gallery">
+      <header class="masthead">
+        <p class="identity"><span class="aperture" aria-hidden="true"></span>光影交互字体设计</p>
+        <p class="volume"><span>实验原型</span> V02</p>
+      </header>
+      <div class="intro">
+        <div class="heading">
+          <h1>不可见之物</h1>
+          <p lang="en">Invisible Phenomena</p>
+        </div>
+        <nav class="experiments" role="tablist" aria-label="实验对象">
+          <button type="button" role="tab" id="tab-wind" data-experiment="wind" aria-selected="true" aria-controls="experiment"><strong>风</strong><span lang="en">Wind</span></button>
+          <button type="button" role="tab" id="tab-sound" data-experiment="sound" aria-selected="false" aria-controls="experiment" tabindex="-1"><strong>声</strong><span lang="en">Sound</span></button>
+          <button type="button" role="tab" id="tab-force" data-experiment="force" aria-selected="false" aria-controls="experiment" tabindex="-1"><strong>力</strong><span lang="en">Force</span></button>
+          <button type="button" role="tab" id="tab-trace" data-experiment="trace" aria-selected="false" aria-controls="experiment" tabindex="-1"><strong>迹</strong><span lang="en">Trace</span></button>
+        </nav>
+      </div>
+      <section class="experiment" id="experiment" role="tabpanel" aria-labelledby="tab-wind">
+        <aside class="notes">
+          <div class="scenario">
+            <p class="section-label" id="method">实体与投影</p>
+            <h2 id="experiment-title">风过成形</h2>
+            <p class="description" id="description">薄片撑起外框，交叉的两笔由影子补全。气流先改变薄片的弧度，影子随后偏移并慢慢归位。</p>
+          </div>
+          <div class="instructions">
+            <p class="section-label">如何交互</p>
+            <p id="gesture">在画面上扫动。改变移动的方向与速度，观察影子的偏移和余势。</p>
+          </div>
+          <div class="measurement">
+            <p><span id="metric-label">气流强度</span><output id="metric-value" aria-live="off">00%</output></p>
+            <meter id="metric" min="0" max="100" value="0" aria-labelledby="metric-label"></meter>
+          </div>
+        </aside>
+        <div class="work">
+          <div class="stage" id="stage">
+            <div class="viewport" id="viewport"></div>
+            <div class="register" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <p class="stage-label" id="stage-label" aria-hidden="true">投影面</p>
+            <p class="notice" id="notice" role="status" hidden></p>
+          </div>
+          <div class="toolbar">
+            <div class="layers" role="group" aria-label="查看构字层">
+              <span>观察层</span>
+              <button type="button" data-layer="all" aria-pressed="true">合成</button>
+              <button type="button" data-layer="body" aria-pressed="false">实体</button>
+              <button type="button" data-layer="light" aria-pressed="false">光影</button>
+            </div>
+            <button type="button" class="reset" id="reset" aria-keyshortcuts="R"><span aria-hidden="true">↺</span> 重置 <kbd>R</kbd></button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script type="module" src="/src/v02/main.ts"></script>
+  </body>
+</html>
