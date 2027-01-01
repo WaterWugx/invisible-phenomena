@@ -703,6 +703,8 @@ body[data-page='compare'] {
   box-shadow: none;
 }
 .releasing .chosen {transition-delay:0s}
+/* Keep the exposed margin opaque while the result canvas is still small. */
+body.take-flight {background-color:#0e0e10;transition-property:color}
 body.take-flight #compare {pointer-events:none;z-index:-3}
 body.take-flight #art {transform-origin:center;will-change:transform;overflow:hidden}
 .screen.take-cover {
@@ -4701,12 +4703,12 @@ body[data-page] #desk.splitting :is(#capsule,#cancel) {opacity:var(--handover,0)
     <script>
       /*US5:network*/window.offlineDownload = async (progress) => {
   const urls = [
-    './index.html?v=10156862-2466',
+    './index.html?v=10157009-2466',
     '../voxtype-v7-1/speech.js',
     '../voxtype-v7-1/en.tar.gz',
   ]
   let total = 0
-  const sizes = [10159317,5804361,41166126]
+  const sizes = [10159464,5804361,41166126]
   const size = sizes.reduce((a, b) => a + b)
   const raw = await Promise.all(
     urls.map(async (url, i) => {
