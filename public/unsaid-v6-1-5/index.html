@@ -5108,13 +5108,14 @@ body:is([data-page=say],[data-page=analyze]) #voicePrint{
 #voicePrint #recognition span{transition:color .58s,text-shadow .58s;max-width:100%}
 #voicePrint #recognition span[data-focus]{color:rgb(var(--phosphor));text-shadow:0 0 17px rgb(var(--phosphor) / .45)}
 #voicePrint[data-meaning=semantic] .direction:not(:empty),#voicePrint .direction:not(:empty){
- display:flex;order:3;gap:.92em;white-space:normal;text-align:left;
+ display:flex;order:3;gap:.15em .92em;width:100%;flex-wrap:wrap;align-items:baseline;
+ justify-content:center;white-space:normal;text-align:center;text-wrap:balance;
  color:#d0d9e8b3;letter-spacing:.07em;margin:0;
  font:450 clamp(12px,1vw,16px)/1.6 'Microsoft YaHei','PingFang SC',sans-serif
 }
 #voicePrint .direction strong{
  color:rgb(var(--phosphor));font-weight:550;letter-spacing:.1em;
- flex-shrink:0;max-width:48%
+ flex-shrink:0;max-width:100%
 }
 body:is([data-page=analyze],[data-page=say]) #paper #gloss{visibility:hidden}
 @media(max-width:640px){
@@ -5326,7 +5327,7 @@ window.unsaidModel = async (source, size, notify) => {
   return result
 }
 window.offlineDownload = async (progress) => {
-  const sizes = [10345734,5804361,41166126]
+  const sizes = [10345833,5804361,41166126]
   const size = sizes.reduce((a,b)=>a+b)
   const counts=[0,0,0]
   function report(i,n){
